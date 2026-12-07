@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de retribución flexible</title>
+  <meta name="description" content="Estima cuánto IRPF te ahorras cobrando parte del sueldo en comida, transporte, guardería o seguro médico.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>¿Cuánto te ahorras con la retribución flexible?</h1>
+    <p>Mete tu sueldo y lo que gastas en comida, transporte, guardería o seguro médico. La calculadora separa lo que queda libre de IRPF según la ley y te dice cuánto pagarías de menos al año.</p>
+  </header>
+
+  <main class="rejilla">
+    <form id="formulario" class="formulario" novalidate>
+      <fieldset>
+        <legend>Tu sueldo</legend>
+        <label for="salario">Sueldo bruto anual (€)</label>
+        <input id="salario" name="salario" type="number" inputmode="decimal" min="0" step="100" value="28000">
+
+        <label for="tipoMarginal">Tu tipo marginal de IRPF</label>
+        <select id="tipoMarginal" name="tipoMarginal">
+          <option value="19">19 % (hasta 12.450 €)</option>
+          <option value="24">24 % (12.450 € a 20.200 €)</option>
+          <option value="30" selected>30 % (20.200 € a 35.200 €)</option>
+          <option value="37">37 % (35.200 € a 60.000 €)</option>
+          <option value="45">45 % (60.000 € a 300.000 €)</option>
+          <option value="47">47 % (más de 300.000 €)</option>
+        </select>
+        <p class="ayuda">Tramos aproximados de la escala general. El tuyo depende de tu comunidad autónoma.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Comida</legend>
+        <div class="par">
+          <div>
+            <label for="comidaDia">Gasto por día (€)</label>
+            <input id="comidaDia" name="comidaDia" type="number" inputmode="decimal" min="0" step="0.5" value="11">
+          </div>
+          <div>
+            <label for="diasLaborables">Días de trabajo al año</label>
+            <input id="diasLaborables" name="diasLaborables" type="number" inputmode="numeric" min="0" max="366" step="1" value="220">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Transporte público</legend>
+        <label for="transporteMes">Abono o tarjeta al mes (€)</label>
+        <input id="transporteMes" name="transporteMes" type="number" inputmode="decimal" min="0" step="1" value="40">
+      </fieldset>
+
+      <fieldset>
+        <legend>Guardería</legend>
+        <label for="guarderiaAnual">Escuela infantil de 0 a 3 años, al año (€)</label>
+        <input id="guarderiaAnual" name="guarderiaAnual" type="number" inputmode="decimal" min="0" step="50" value="0">
+      </fieldset>
+
+      <fieldset>
+        <legend>Seguro médico</legend>
+        <div class="par">
+          <div>
+            <label for="seguroPrima">Prima por persona al año (€)</label>
+            <input id="seguroPrima" name="seguroPrima" type="number" inputmode="decimal" min="0" step="10" value="0">
+          </div>
+          <div>
+            <label for="seguroPersonas">Personas aseguradas</label>
+            <input id="seguroPersonas" name="seguroPersonas" type="number" inputmode="numeric" min="0" max="10" step="1" value="1">
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="resultado" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Tu ahorro estimado</h2>
+      <p class="cifra" aria-live="polite"><span id="ahorro">0 €</span> <span class="unidad">al año</span></p>
+      <p id="resumen" class="resumen"></p>
+
+      <table class="desglose">
+        <caption>Desglose por partida</caption>
+        <thead>
+          <tr><th scope="col">Partida</th><th scope="col">Cobras</th><th scope="col">Libre de IRPF</th></tr>
+        </thead>
+        <tbody id="filas"></tbody>
+      </table>
+
+      <p id="aviso" class="aviso" role="status" hidden></p>
+
+      <details class="notas">
+        <summary>De dónde salen los límites</summary>
+        <ul>
+          <li>Comida: hasta 11 € por día de trabajo.</li>
+          <li>Transporte público: hasta 1.500 € al año.</li>
+          <li>Seguro médico: hasta 500 € por persona asegurada (titular, pareja e hijos).</li>
+          <li>Escuela infantil de 0 a 3 años: sin límite propio.</li>
+          <li>Todo lo cobrado así no puede pasar del 30 % del sueldo.</li>
+        </ul>
+        <p>Ley 35/2006 del IRPF (artículo 42) y Real Decreto 439/2007 (artículos 45 y 46). Vale para el territorio común: el País Vasco y Navarra tienen sus propias normas. Lo exento de IRPF sí cotiza a la Seguridad Social. Es una estimación: para tu caso concreto, consulta con tu empresa o una gestoría.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Hecho por <a href="https://www.linkedin.com/in/jongarciagonzalez">Jon García González</a> · <a href="https://github.com/jongar013/retribucion-flexible">Código en GitHub</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
